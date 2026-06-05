@@ -10,29 +10,18 @@
 <style>
 @import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap");
 
-*,
-*::after,
-*::before {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html,
 body {
-  height: 100%;
-  min-height: 100vh;
-}
-
-body {
-  display: grid;
-  place-items: center;
   font-family: "League Spartan", system-ui, sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.2;
   background-color: #212121;
   color: #ddd;
-  position: relative;
+  min-height: 100vh;
+  padding: 20px;
 }
 
 /* Logo izquierdo */
@@ -41,104 +30,56 @@ body {
   top: 20px;
   left: 20px;
   width: 250px;
-  height: auto;
-  cursor: pointer;
   z-index: 1000;
   transition: transform 0.3s ease;
 }
 
-.logo-izquierdo:hover {
-  transform: scale(1.05);
-}
-
-/* Imagen de Bob Esponja */
 .bob-esponja {
   position: fixed;
   top: 20px;
   right: 20px;
   width: 300px;
-  height: auto;
-  cursor: pointer;
   z-index: 1000;
   transition: transform 0.3s ease;
 }
 
-.bob-esponja:hover {
+.logo-izquierdo:hover, .bob-esponja:hover {
   transform: scale(1.05);
 }
 
 .main {
   max-width: 85rem;
+  margin: 0 auto;
   padding: 3em 1.5em;
-  width: 100%;
 }
 
 .main__heading {
   font-weight: 600;
   font-size: 2.25em;
-  margin-bottom: 0.75em;
   text-align: center;
+  margin-bottom: 0.75em;
   color: #eceff1;
 }
 
-.cards {
-  position: relative;
-}
-
+/* Tarjetas superiores */
 .cards__inner {
   display: flex;
   flex-wrap: wrap;
   gap: 2.5em;
+  margin-bottom: 2em;
 }
 
 .card {
-  --flow-space: 0.5em;
-  --hsl: var(--hue), var(--saturation), var(--lightness);
   flex: 1 1 14rem;
   padding: 1.5em 2em;
-  display: grid;
-  grid-template-rows: auto auto auto 1fr;
-  align-items: start;
-  gap: 1.25em;
-  color: #eceff1;
   background-color: #2b2b2b;
   border: 1px solid #eceff133;
   border-radius: 15px;
 }
 
-.card:nth-child(1) {
-  --hue: 165;
-  --saturation: 82.26%;
-  --lightness: 51.37%;
-}
-
-.card:nth-child(2) {
-  --hue: 45;
-  --saturation: 100%;
-  --lightness: 50%;
-}
-
-.card:nth-child(3) {
-  --hue: 165;
-  --saturation: 82.26%;
-  --lightness: 51.37%;
-}
-
-.card:nth-child(4) {
-  --hue: 291.34;
-  --saturation: 95.9%;
-  --lightness: 61.76%;
-}
-
-.card:nth-child(5) {
-  --hue: 338.69;
-  --saturation: 100%;
-  --lightness: 48.04%;
-}
-
 .card__heading {
-  font-size: 1.05em;
   font-weight: 600;
+  margin-bottom: 0.5em;
 }
 
 .card__price {
@@ -153,146 +94,20 @@ body {
 }
 
 .cta {
-  display: block;
-  align-self: end;
-  margin: 1em 0 0.5em 0;
-  text-align: center;
-  text-decoration: none;
-  color: #fff;
   background-color: #0d0d0d;
-  padding: 0.7em;
+  color: #fff;
+  border: none;
+  padding: 0.7em 1.5em;
   border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
-  border: none;
   cursor: pointer;
   font-family: "League Spartan", system-ui, sans-serif;
+  transition: all 0.2s;
 }
 
-.overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  user-select: none;
-  opacity: var(--opacity, 0);
-  -webkit-mask: radial-gradient(
-    25rem 25rem at var(--x) var(--y),
-    #000 1%,
-    transparent 50%
-  );
-  mask: radial-gradient(
-    25rem 25rem at var(--x) var(--y),
-    #000 1%,
-    transparent 50%
-  );
-  transition: 400ms mask ease;
-  will-change: mask;
-}
-
-.overlay .card {
-  background-color: hsla(var(--hsl), 0.15);
-  border-color: hsla(var(--hsl), 1);
-  box-shadow: 0 0 0 1px inset hsl(var(--hsl));
-}
-
-.overlay .cta {
-  display: block;
-  grid-row: -1;
-  width: 100%;
-  background-color: hsl(var(--hsl));
-  box-shadow: 0 0 0 1px hsl(var(--hsl));
-}
-
-:not(.overlay) > .card {
-  transition: 400ms background ease;
-  will-change: background;
-}
-
-:not(.overlay) > .card:hover {
-  --lightness: 95%;
-  background: hsla(var(--hsl), 0.1);
-}
-
-.tabla-contenedor {
-  overflow-x: auto;
-  margin-top: 2em;
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  width: 100%;
-  min-width: 700px;
-  border-collapse: collapse;
-  margin-top: 1em;
-}
-
-th {
-  background-color: #2b2b2b;
-  color: #eceff1;
-  padding: 1em 0.75em;
-  font-weight: 600;
-  font-size: 0.9em;
-  border-bottom: 2px solid #eceff133;
-}
-
-td {
-  padding: 0.75em;
-  border-bottom: 1px solid #eceff133;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-
-tr {
-  transition: all 0.2s ease;
-}
-
-tr:hover {
-  background-color: rgba(255, 215, 0, 0.15);
-  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-}
-
-tr:hover td {
-  border-color: rgba(255, 215, 0, 0.3);
-}
-
-input, select {
-  width: 100%;
-  padding: 0.5em;
-  font-family: "League Spartan", system-ui, sans-serif;
-  font-size: 0.9rem;
-  background-color: #2b2b2b;
-  border: 1px solid #eceff133;
-  border-radius: 8px;
-  color: #eceff1;
-  transition: all 0.2s ease;
-}
-
-input:focus, select:focus {
-  outline: none;
-  border-color: hsl(var(--hue), var(--saturation), var(--lightness));
-  box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
-}
-
-input:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-  background-color: #1e1e1e;
-}
-
-.monto-input {
-  width: 100%;
-  padding: 0.75em;
-  font-size: 1rem;
-  background-color: #2b2b2b;
-  border: 1px solid #eceff133;
-  border-radius: 8px;
-  color: #eceff1;
-  font-family: "League Spartan", system-ui, sans-serif;
-}
-
-.monto-input:focus {
-  border-color: #ffd700;
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+.cta:hover {
+  transform: scale(1.02);
 }
 
 .btn-eliminar {
@@ -304,12 +119,101 @@ input:disabled {
   background-color: #4a3a3a;
 }
 
-.ingreso-bruto-fijo {
-  font-weight: 500;
+/* Tabla para desktop */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #2b2b2b;
+  padding: 1em;
+  border-bottom: 2px solid #eceff133;
+}
+
+td {
+  padding: 0.75em;
+  border-bottom: 1px solid #eceff133;
+  text-align: center;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.5em;
+  font-family: "League Spartan", system-ui, sans-serif;
+  background-color: #2b2b2b;
+  border: 1px solid #eceff133;
+  border-radius: 8px;
   color: #eceff1;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ffd700;
+}
+
+.ingreso-bruto-fijo {
   background-color: #1e1e1e;
   padding: 0.5em;
   border-radius: 8px;
+  display: inline-block;
+}
+
+/* Tarjetas para móvil */
+.lista-tarjetas {
+  display: none;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.tarjeta {
+  background-color: #2b2b2b;
+  border: 1px solid #eceff133;
+  border-radius: 15px;
+  padding: 1.2em;
+}
+
+.tarjeta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.8em;
+  margin-bottom: 0.8em;
+  border-bottom: 1px solid #eceff133;
+}
+
+.tarjeta-puesto {
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #ffd700;
+}
+
+.tarjeta-campo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8em;
+}
+
+.tarjeta-campo-label {
+  font-weight: 600;
+  font-size: 0.85em;
+  color: #aaa;
+  min-width: 110px;
+}
+
+.tarjeta-campo-valor {
+  text-align: right;
+  font-weight: 500;
+}
+
+.tarjeta-campo-valor input {
+  text-align: right;
+  width: 120px;
 }
 
 .toast {
@@ -317,17 +221,11 @@ input:disabled {
   bottom: 30px;
   right: 30px;
   background-color: #2b2b2b;
-  color: #eceff1;
   padding: 1em 1.5em;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  display: flex;
-  align-items: center;
-  gap: 12px;
   transform: translateX(400px);
   transition: transform 0.3s ease;
   z-index: 1000;
-  font-weight: 500;
   border-left: 3px solid #eceff1;
 }
 
@@ -335,404 +233,380 @@ input:disabled {
   transform: translateX(0);
 }
 
+/* Móvil */
 @media (max-width: 768px) {
-  .main {
-    padding: 1.5em 1em;
-  }
+  .logo-izquierdo { width: 80px; top: 10px; left: 10px; }
+  .bob-esponja { width: 100px; top: 10px; right: 10px; }
+  .main { padding: 1.5em 1em; }
+  .main__heading { font-size: 1.5em; margin-top: 1em; }
+  .cards__inner { flex-direction: column; gap: 1em; }
+  .card { padding: 1em; }
 
-  .main__heading {
-    font-size: 1.5em;
-    margin-top: 1em;
-  }
+  /* Ocultar tabla en móvil */
+  .tabla-contenedor { display: none; }
 
-  .cards__inner {
-    flex-direction: column;
-    gap: 1em;
-  }
+  /* Mostrar tarjetas */
+  .lista-tarjetas { display: flex; }
 
-  .card {
-    padding: 1em 1.5em;
-  }
-
-  .card__heading {
-    font-size: 0.9em;
-  }
-
-  .card__price {
-    font-size: 1.3em;
-  }
-
-  .logo-izquierdo {
-    width: 80px;
-    top: 10px;
-    left: 10px;
-  }
-
-  .bob-esponja {
-    width: 100px;
-    top: 10px;
-    right: 10px;
-  }
-
-  .tabla-contenedor {
-    margin-top: 1em;
-  }
-
-  table {
-    min-width: 600px;
-    font-size: 0.75rem;
-  }
-
-  th, td {
-    padding: 0.5rem 0.25rem;
-  }
-
-  .cta {
-    padding: 0.8em;
-    font-size: 0.9rem;
-  }
-
-  .btn-eliminar {
-    padding: 0.4em 0.8em;
-  }
-
-  input, select {
-    padding: 0.6em 0.4em;
-    font-size: 0.85rem;
-  }
-
-  .toast {
-    bottom: 20px;
-    right: 20px;
-    left: 20px;
-    padding: 0.8em 1.2em;
-    font-size: 0.85rem;
-    transform: translateY(100px);
-  }
-
-  .toast.show {
-    transform: translateY(0);
-  }
+  .cta { padding: 0.6em 1.2em; font-size: 0.9rem; }
 }
 
 @media (max-width: 480px) {
-  .logo-izquierdo {
-    width: 60px;
-  }
-
-  .bob-esponja {
-    width: 70px;
-  }
-
-  .main__heading {
-    font-size: 1.2em;
-  }
-
-  table {
-    min-width: 500px;
-    font-size: 0.7rem;
-  }
-
-  th, td {
-    padding: 0.4rem 0.2rem;
-  }
+  .logo-izquierdo { width: 60px; }
+  .bob-esponja { width: 70px; }
+  .tarjeta-campo-label { min-width: 90px; font-size: 0.8em; }
 }
 </style>
 </head>
 <body>
 
-<!-- Logo izquierdo -->
 <img src="imagenes/pngaaa.com-3269890.png" alt="Logo" class="logo-izquierdo" onerror="this.style.display='none'">
-
-<!-- Imagen de Bob Esponja -->
 <img src="imagenes/bob_esponja.svg" alt="Bob Esponja" class="bob-esponja" onerror="this.style.display='none'">
 
 <div class="main">
   <h1 class="main__heading">Reparticion de Cuentas</h1>
 
-  <div class="cards">
-    <div class="cards__inner">
-
-      <div class="card" style="--hue: 165; --saturation: 82.26%; --lightness: 51.37%;">
-        <div class="card__heading">Monto de la Cuenta</div>
-        <input
-          id="montoCuenta"
-          type="number"
-          value=""
-          placeholder="0"
-          step="1"
-          oninput="actualizarMontoConPropina()"
-          class="monto-input"
-          style="width: 100%;"
-        >
-      </div>
-
-      <div class="card" style="--hue: 45; --saturation: 100%; --lightness: 50%;">
-        <div class="card__heading">Propina (10%)</div>
-        <div class="card__subprice" id="propina">$0</div>
-      </div>
-
-      <div class="card" style="--hue: 165; --saturation: 82.26%; --lightness: 51.37%;">
-        <div class="card__heading">Total con Propina</div>
-        <div class="card__price" id="totalConPropina">$0</div>
-        <div style="font-size: 0.8em;">(Base para repartir)</div>
-      </div>
-
-      <div class="card" style="--hue: 291.34; --saturation: 95.9%; --lightness: 61.76%;">
-        <div class="card__heading">Acciones</div>
-        <button class="cta" onclick="agregarFila()">
-          Agregar Registro
-        </button>
-      </div>
-
-      <div class="card" style="--hue: 338.69; --saturation: 100%; --lightness: 48.04%;">
-        <div class="card__heading">Total Cooperacion</div>
-        <div class="card__price" id="totalCooperacion">0</div>
-      </div>
-
+  <div class="cards__inner">
+    <div class="card">
+      <div class="card__heading">Monto de la Cuenta</div>
+      <input id="montoCuenta" type="number" value="" placeholder="0" step="1" oninput="recalcularTodo()" style="width:100%; padding:0.75em;">
     </div>
-
-    <div class="overlay" id="overlay"></div>
+    <div class="card">
+      <div class="card__heading">Propina (10%)</div>
+      <div class="card__subprice" id="propina">$0</div>
+    </div>
+    <div class="card">
+      <div class="card__heading">Total con Propina</div>
+      <div class="card__price" id="totalConPropina">$0</div>
+      <div style="font-size:0.8em;">(Base para repartir)</div>
+    </div>
+    <div class="card">
+      <div class="card__heading">Acciones</div>
+      <button class="cta" onclick="agregarFila()">Agregar Registro</button>
+    </div>
+    <div class="card">
+      <div class="card__heading">Total Cooperacion</div>
+      <div class="card__price" id="totalCooperacion">0</div>
+    </div>
   </div>
 
+  <!-- Tabla para desktop -->
   <div class="tabla-contenedor">
-    <table id="tabla">
+    <table id="tablaDesktop">
       <thead>
-        <tr>
-          <th>Puesto</th>
-          <th>Numero de Trabajadores</th>
-          <th>Ingreso Bruto (Fijo)</th>
-          <th>Ingreso Global</th>
-          <th>Proporcion</th>
-          <th>Cooperacion</th>
-          <th>Individual</th>
-          <th></th>
-        </tr>
+        <tr><th>Puesto</th><th>Trabajadores</th><th>Ingreso Bruto</th><th>Ingreso Global</th><th>Proporcion</th><th>Cooperacion</th><th>Individual</th><th></th></tr>
       </thead>
       <tbody id="tablaBody"></tbody>
     </table>
   </div>
 
+  <!-- Tarjetas para móvil -->
+  <div id="listaTarjetas" class="lista-tarjetas"></div>
 </div>
 
 <script>
-
-const datosFijos = [
-    {
-        puesto: "Jefes (Armando)",
-        trabajadores: 0,
-        ingresoBruto: 31047
-    },
-    {
-        puesto: "lideres (Alex, Ceci, Pao, Gabo)",
-        trabajadores: 0,
-        ingresoBruto: 22023
-    },
-    {
-        puesto: "deptos (Elias)",
-        trabajadores: 0,
-        ingresoBruto: 13897.5
-    },
-    {
-        puesto: "Minions (martin & caro)",
-        trabajadores: 0,
-        ingresoBruto: 11475
-    }
+// Datos fijos
+let datosFijos = [
+  { puesto: "Jefes", trabajadores: '', ingresoBruto: 31047, esFijo: true },
+  { puesto: "Líderes", trabajadores: '', ingresoBruto: 22023, esFijo: true },
+  { puesto: "Deptos", trabajadores: '', ingresoBruto: 13897, esFijo: true },
+  { puesto: "Enlaces", trabajadores: '', ingresoBruto: 11475, esFijo: true }
 ];
 
-const puestosExtra = [
-    "Division",
-    "Coordinador"
-];
+let datosExtra = [];
 
-const overlay = document.getElementById('overlay');
-document.querySelectorAll('.card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    overlay.style.setProperty('--x', `${x}px`);
-    overlay.style.setProperty('--y', `${y}px`);
-    overlay.style.setProperty('--opacity', '1');
+function showToast(msg) {
+  let toast = document.querySelector('.toast');
+  if (toast) toast.remove();
+  toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>${msg}</span>`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 10);
+  setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+function recalcularTodo() {
+  const montoInput = document.getElementById('montoCuenta');
+  const monto = parseFloat(montoInput.value) || 0;
+  const propina = monto * 0.10;
+  const totalConPropina = monto + propina;
+
+  document.getElementById('propina').innerHTML = '$' + propina.toFixed(2);
+  document.getElementById('totalConPropina').innerHTML = '$' + totalConPropina.toFixed(2);
+
+  // Unir todos los datos
+  const todos = [...datosFijos, ...datosExtra];
+
+  // Calcular ingresos globales
+  let totalIngresoGlobal = 0;
+  todos.forEach(d => {
+    const trab = parseFloat(d.trabajadores) || 0;
+    const bruto = parseFloat(d.ingresoBruto) || 0;
+    d.ingresoGlobal = trab * bruto;
+    totalIngresoGlobal += d.ingresoGlobal;
   });
 
-  card.addEventListener('mouseleave', () => {
-    overlay.style.setProperty('--opacity', '0');
+  // Calcular proporción, cooperación, individual
+  let totalCooperacion = 0;
+  todos.forEach(d => {
+    d.proporcion = totalIngresoGlobal > 0 ? d.ingresoGlobal / totalIngresoGlobal : 0;
+    d.cooperacion = Math.round(d.proporcion * totalConPropina);
+    const trab = parseFloat(d.trabajadores) || 0;
+    d.individual = trab > 0 ? d.cooperacion / trab : 0;
+    totalCooperacion += d.cooperacion;
   });
-});
 
-function showToast(message) {
-    const existingToast = document.querySelector('.toast');
-    if (existingToast) existingToast.remove();
+  document.getElementById('totalCooperacion').innerHTML = totalCooperacion === 0 ? '0' : totalCooperacion.toLocaleString('es-MX');
 
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.innerHTML = `<span>${message}</span>`;
-    document.body.appendChild(toast);
-
-    setTimeout(() => toast.classList.add('show'), 10);
-    setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
+  // Renderizar todo
+  renderizarTabla();
+  renderizarTarjetas();
 }
 
-function actualizarMontoConPropina() {
-    const montoInput = document.getElementById("montoCuenta");
-    const monto = parseFloat(montoInput.value) || 0;
-    const propina = monto * 0.10;
-    const totalConPropina = monto + propina;
+function renderizarTabla() {
+  const tbody = document.getElementById('tablaBody');
+  tbody.innerHTML = '';
+  const todos = [...datosFijos, ...datosExtra];
 
-    document.getElementById("propina").innerHTML = "$" + propina.toFixed(2);
-    document.getElementById("totalConPropina").innerHTML = "$" + totalConPropina.toFixed(2);
+  todos.forEach((d, idx) => {
+    const fila = document.createElement('tr');
+    const ingresoGlobal = d.ingresoGlobal || 0;
 
-    recalcular();
-}
-
-function recalcularFilaFija(inputElement) {
-    const fila = inputElement.closest('tr');
-    const trabajadores = parseFloat(inputElement.value) || 0;
-    const ingresoBrutoSpan = fila.querySelector('.ingreso-bruto-fijo');
-    const ingresoBruto = parseFloat(ingresoBrutoSpan.textContent.replace(/,/g, '')) || 0;
-    const ingresoGlobal = trabajadores * ingresoBruto;
-
-    const ingresoGlobalSpan = fila.querySelector('.ingreso-global');
-    ingresoGlobalSpan.innerHTML = ingresoGlobal.toLocaleString("es-MX");
-    ingresoGlobalSpan.setAttribute('data-ingreso-global', ingresoGlobal);
-
-    recalcular();
-}
-
-function crearFilaFija(dato) {
-    const fila = document.createElement("tr");
-    const ingresoGlobal = dato.trabajadores * dato.ingresoBruto;
-
-    fila.innerHTML = `
-        <td>${dato.puesto}</td>
-        <td>
-            <input 
-                class="trabajadores" 
-                type="number" 
-                value="${dato.trabajadores}" 
-                min="0" 
-                oninput="recalcularFilaFija(this)"
-            >
-        </td>
-        <td class="ingreso-bruto-fijo">${dato.ingresoBruto.toLocaleString("es-MX")}</td>
-        <td class="ingreso-global" data-ingreso-global="${ingresoGlobal}">${ingresoGlobal.toLocaleString("es-MX")}</td>
-        <td class="proporcion">0%</td>
-        <td class="cooperacion">0</td>
-        <td class="individual">0.00</td>
+    if (d.esFijo) {
+      fila.innerHTML = `
+        <td>${d.puesto}</td>
+        <td><input type="number" class="trabajadores" value="${d.trabajadores}" placeholder="0" min="0" data-idx="${idx}" data-fijo="true"></td>
+        <td><span class="ingreso-bruto-fijo">${d.ingresoBruto.toLocaleString('es-MX')}</span></td>
+        <td>${ingresoGlobal === 0 ? '' : ingresoGlobal.toLocaleString('es-MX')}</td>
+        <td class="prop-celda">${(d.proporcion * 100).toFixed(2)}%</td>
+        <td class="coop-celda">${d.cooperacion === 0 ? '' : d.cooperacion.toLocaleString('es-MX')}</td>
+        <td class="ind-celda">${d.individual.toFixed(2)}</td>
         <td></td>
-    `;
-    return fila;
+      `;
+    } else {
+      fila.innerHTML = `
+        <td><input type="text" class="puesto-input" value="${d.puesto}" placeholder="Puesto" data-idx="${idx - datosFijos.length}" data-extra="true"></td>
+        <td><input type="number" class="trabajadores" value="${d.trabajadores}" placeholder="0" min="0" data-idx="${idx}" data-fijo="false"></td>
+        <td><input type="number" class="ingreso-bruto" value="${d.ingresoBruto}" placeholder="0" data-idx="${idx}" data-fijo="false"></td>
+        <td>${ingresoGlobal === 0 ? '' : ingresoGlobal.toLocaleString('es-MX')}</td>
+        <td class="prop-celda">${(d.proporcion * 100).toFixed(2)}%</td>
+        <td class="coop-celda">${d.cooperacion === 0 ? '' : d.cooperacion.toLocaleString('es-MX')}</td>
+        <td class="ind-celda">${d.individual.toFixed(2)}</td>
+        <td><button class="cta btn-eliminar" onclick="eliminarExtra(${idx - datosFijos.length})">Eliminar</button></td>
+      `;
+    }
+    tbody.appendChild(fila);
+  });
+
+  // Event listeners
+  document.querySelectorAll('.trabajadores').forEach(input => {
+    input.removeEventListener('input', handleTrabajadoresChange);
+    input.addEventListener('input', handleTrabajadoresChange);
+  });
+  document.querySelectorAll('.ingreso-bruto').forEach(input => {
+    input.removeEventListener('input', handleIngresoBrutoChange);
+    input.addEventListener('input', handleIngresoBrutoChange);
+  });
+  document.querySelectorAll('.puesto-input').forEach(input => {
+    input.removeEventListener('change', handlePuestoChange);
+    input.addEventListener('change', handlePuestoChange);
+  });
 }
 
-function crearFilaEditable() {
-    const fila = document.createElement("tr");
-    fila.innerHTML = `
-        <tr>
-            <select class="puesto-select">
-                ${puestosExtra.map(p => `<option>${p}</option>`).join("")}
-            </select>
-        </td>
-        <td>
-            <input class="trabajadores" type="number" value="0" min="0" oninput="recalcular()">
-        </td>
-        <td>
-            <input class="ingresoBruto" type="number" value="0" oninput="recalcular()">
-        </td>
-        <td class="ingresoGlobal">0</td>
-        <td class="proporcion">0%</td>
-        <td class="cooperacion">0</td>
-        <td class="individual">0.00</td>
-        <td>
-            <button class="cta btn-eliminar" onclick="eliminarFila(this)">Eliminar</button>
-        </td>
-    `;
-    return fila;
+function handleTrabajadoresChange(e) {
+  const idx = parseInt(e.target.dataset.idx);
+  const esFijo = e.target.dataset.fijo === 'true';
+  const valor = e.target.value;
+  if (esFijo) {
+    datosFijos[idx].trabajadores = valor;
+  } else {
+    const extraIdx = idx - datosFijos.length;
+    if (datosExtra[extraIdx]) datosExtra[extraIdx].trabajadores = valor;
+  }
+  recalcularTodo();
 }
 
-function cargarDatosFijos() {
-    const tbody = document.getElementById("tablaBody");
-    tbody.innerHTML = "";
+function handleIngresoBrutoChange(e) {
+  const idx = parseInt(e.target.dataset.idx);
+  const extraIdx = idx - datosFijos.length;
+  const valor = e.target.value;
+  if (datosExtra[extraIdx]) datosExtra[extraIdx].ingresoBruto = valor;
+  recalcularTodo();
+}
 
-    datosFijos.forEach(dato => {
-        const fila = crearFilaFija(dato);
-        tbody.appendChild(fila);
-    });
+function handlePuestoChange(e) {
+  const extraIdx = parseInt(e.target.dataset.idx);
+  const valor = e.target.value;
+  if (datosExtra[extraIdx]) datosExtra[extraIdx].puesto = valor;
+  recalcularTodo();
+}
+
+function eliminarExtra(extraIdx) {
+  datosExtra.splice(extraIdx, 1);
+  recalcularTodo();
+  showToast('Registro eliminado');
 }
 
 function agregarFila() {
-    const tbody = document.getElementById("tablaBody");
-    const fila = crearFilaEditable();
-    tbody.appendChild(fila);
-    recalcular();
-    showToast('Registro agregado');
+  datosExtra.push({ puesto: "", trabajadores: '', ingresoBruto: '', esFijo: false });
+  recalcularTodo();
+  showToast('Registro agregado');
 }
 
-function eliminarFila(btn) {
-    const fila = btn.closest("tr");
-    fila.remove();
-    recalcular();
-    showToast('Registro eliminado');
+function renderizarTarjetas() {
+  const contenedor = document.getElementById('listaTarjetas');
+  contenedor.innerHTML = '';
+  const todos = [...datosFijos, ...datosExtra];
+
+  todos.forEach((d, idx) => {
+    const tarjeta = document.createElement('div');
+    tarjeta.className = 'tarjeta';
+    const esExtra = !d.esFijo;
+    const extraIdx = esExtra ? idx - datosFijos.length : null;
+
+    tarjeta.innerHTML = `
+      <div class="tarjeta-header">
+        <span class="tarjeta-puesto">${d.esFijo ? d.puesto : (d.puesto || 'Nuevo Puesto')}</span>
+        ${esExtra ? `<button class="cta btn-eliminar" style="padding:0.3em 0.8em; font-size:0.8rem;" onclick="eliminarExtra(${extraIdx})">Eliminar</button>` : ''}
+      </div>
+      <div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Trabajadores:</span>
+        <div class="tarjeta-campo-valor">
+          <input type="number" class="trabajadores-movil" value="${d.trabajadores}" placeholder="0" min="0" data-idx="${idx}" data-fijo="${d.esFijo}">
+        </div>
+      </div>
+      <div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Ingreso Bruto:</span>
+        <div class="tarjeta-campo-valor">
+          ${d.esFijo ? 
+            `<span class="ingreso-bruto-fijo">${d.ingresoBruto.toLocaleString('es-MX')}</span>` : 
+            `<input type="number" class="ingreso-bruto-movil" value="${d.ingresoBruto}" placeholder="0" data-idx="${idx}" data-fijo="false">`
+          }
+        </div>
+      </div>
+      <div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Ingreso Global:</span>
+        <span class="tarjeta-campo-valor" id="global-${idx}">${(d.ingresoGlobal || 0) === 0 ? '' : (d.ingresoGlobal || 0).toLocaleString('es-MX')}</span>
+      </div>
+      <div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Proporción:</span>
+        <span class="tarjeta-campo-valor" id="prop-${idx}">${(d.proporcion * 100).toFixed(2)}%</span>
+      </div>
+      <div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Cooperación:</span>
+        <span class="tarjeta-campo-valor" id="coop-${idx}">${d.cooperacion === 0 ? '' : d.cooperacion.toLocaleString('es-MX')}</span>
+      </div>
+      <div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Individual:</span>
+        <span class="tarjeta-campo-valor" id="ind-${idx}">${d.individual.toFixed(2)}</span>
+      </div>
+      ${esExtra && !d.puesto ? `<div class="tarjeta-campo">
+        <span class="tarjeta-campo-label"> Puesto:</span>
+        <div class="tarjeta-campo-valor">
+          <input type="text" class="puesto-movil" value="${d.puesto}" placeholder="Escriba el puesto" data-idx="${extraIdx}">
+        </div>
+      </div>` : ''}
+    `;
+    contenedor.appendChild(tarjeta);
+  });
+
+  // Event listeners para móvil
+  document.querySelectorAll('.trabajadores-movil').forEach(input => {
+    input.removeEventListener('input', handleMovilTrabajadores);
+    input.addEventListener('input', handleMovilTrabajadores);
+  });
+  document.querySelectorAll('.ingreso-bruto-movil').forEach(input => {
+    input.removeEventListener('input', handleMovilIngreso);
+    input.addEventListener('input', handleMovilIngreso);
+  });
+  document.querySelectorAll('.puesto-movil').forEach(input => {
+    input.removeEventListener('change', handleMovilPuesto);
+    input.addEventListener('change', handleMovilPuesto);
+  });
 }
 
-function recalcular() {
-    const filas = document.querySelectorAll("#tablaBody tr");
-    let totalIngresoGlobal = 0;
-
-    filas.forEach(fila => {
-        const esEditable = fila.querySelector('.ingresoBruto') !== null;
-
-        if (esEditable) {
-            const trabajadores = parseFloat(fila.querySelector(".trabajadores").value) || 0;
-            const ingresoBruto = parseFloat(fila.querySelector(".ingresoBruto").value) || 0;
-            const ingresoGlobal = trabajadores * ingresoBruto;
-            fila.querySelector(".ingresoGlobal").innerHTML = ingresoGlobal.toLocaleString("es-MX");
-            totalIngresoGlobal += ingresoGlobal;
-        } else {
-            const ingresoGlobalSpan = fila.querySelector(".ingreso-global");
-            const ingresoGlobal = parseFloat(ingresoGlobalSpan.getAttribute("data-ingreso-global")) || 0;
-            totalIngresoGlobal += ingresoGlobal;
-        }
-    });
-
-    const montoInput = document.getElementById("montoCuenta");
-    const montoOriginal = parseFloat(montoInput.value) || 0;
-    const totalConPropina = montoOriginal + (montoOriginal * 0.10);
-    let totalCooperacion = 0;
-
-    filas.forEach(fila => {
-        let ingresoGlobal = 0;
-        let trabajadores = 0;
-        const esEditable = fila.querySelector('.ingresoBruto') !== null;
-
-        if (esEditable) {
-            trabajadores = parseFloat(fila.querySelector(".trabajadores").value) || 0;
-            ingresoGlobal = parseFloat(fila.querySelector(".ingresoGlobal").innerHTML.replace(/,/g, '')) || 0;
-        } else {
-            trabajadores = parseFloat(fila.querySelector(".trabajadores").value) || 0;
-            ingresoGlobal = parseFloat(fila.querySelector(".ingreso-global").getAttribute("data-ingreso-global")) || 0;
-        }
-
-        const proporcion = totalIngresoGlobal > 0 ? ingresoGlobal / totalIngresoGlobal : 0;
-        const cooperacion = Math.round(proporcion * totalConPropina);
-        const individual = trabajadores > 0 ? cooperacion / trabajadores : 0;
-
-        fila.querySelector(".proporcion").innerHTML = (proporcion * 100).toFixed(2) + "%";
-        fila.querySelector(".cooperacion").innerHTML = cooperacion.toLocaleString("es-MX");
-        fila.querySelector(".individual").innerHTML = individual.toFixed(2);
-
-        totalCooperacion += cooperacion;
-    });
-
-    document.getElementById("totalCooperacion").innerHTML = totalCooperacion.toLocaleString("es-MX");
+function handleMovilTrabajadores(e) {
+  const idx = parseInt(e.target.dataset.idx);
+  const esFijo = e.target.dataset.fijo === 'true';
+  const valor = e.target.value;
+  if (esFijo) {
+    datosFijos[idx].trabajadores = valor;
+  } else {
+    const extraIdx = idx - datosFijos.length;
+    if (datosExtra[extraIdx]) datosExtra[extraIdx].trabajadores = valor;
+  }
+  recalcularTodo();
 }
 
-cargarDatosFijos();
-actualizarMontoConPropina();
+function handleMovilIngreso(e) {
+  const idx = parseInt(e.target.dataset.idx);
+  const extraIdx = idx - datosFijos.length;
+  const valor = e.target.value;
+  if (datosExtra[extraIdx]) datosExtra[extraIdx].ingresoBruto = valor;
+  recalcularTodo();
+}
 
+function handleMovilPuesto(e) {
+  const extraIdx = parseInt(e.target.dataset.idx);
+  const valor = e.target.value;
+  if (datosExtra[extraIdx]) datosExtra[extraIdx].puesto = valor;
+  recalcularTodo();
+}
+
+// Actualizar valores de las tarjetas después de recalcular
+function actualizarTarjetas() {
+  const todos = [...datosFijos, ...datosExtra];
+  todos.forEach((d, idx) => {
+    const globalSpan = document.getElementById(`global-${idx}`);
+    const propSpan = document.getElementById(`prop-${idx}`);
+    const coopSpan = document.getElementById(`coop-${idx}`);
+    const indSpan = document.getElementById(`ind-${idx}`);
+    if (globalSpan) globalSpan.innerHTML = (d.ingresoGlobal || 0) === 0 ? '' : (d.ingresoGlobal || 0).toLocaleString('es-MX');
+    if (propSpan) propSpan.innerHTML = (d.proporcion * 100).toFixed(2) + '%';
+    if (coopSpan) coopSpan.innerHTML = (d.cooperacion || 0) === 0 ? '' : (d.cooperacion || 0).toLocaleString('es-MX');
+    if (indSpan) indSpan.innerHTML = (d.individual || 0).toFixed(2);
+  });
+}
+
+// Sobrescribir recalcularTodo para que también actualice tarjetas
+const originalRecalcular = recalcularTodo;
+window.recalcularTodo = function() {
+  const montoInput = document.getElementById('montoCuenta');
+  const monto = parseFloat(montoInput.value) || 0;
+  const propina = monto * 0.10;
+  const totalConPropina = monto + propina;
+
+  document.getElementById('propina').innerHTML = '$' + propina.toFixed(2);
+  document.getElementById('totalConPropina').innerHTML = '$' + totalConPropina.toFixed(2);
+
+  const todos = [...datosFijos, ...datosExtra];
+  let totalIngresoGlobal = 0;
+  todos.forEach(d => {
+    const trab = parseFloat(d.trabajadores) || 0;
+    const bruto = parseFloat(d.ingresoBruto) || 0;
+    d.ingresoGlobal = trab * bruto;
+    totalIngresoGlobal += d.ingresoGlobal;
+  });
+
+  let totalCooperacion = 0;
+  todos.forEach(d => {
+    d.proporcion = totalIngresoGlobal > 0 ? d.ingresoGlobal / totalIngresoGlobal : 0;
+    d.cooperacion = Math.round(d.proporcion * totalConPropina);
+    const trab = parseFloat(d.trabajadores) || 0;
+    d.individual = trab > 0 ? d.cooperacion / trab : 0;
+    totalCooperacion += d.cooperacion;
+  });
+
+  document.getElementById('totalCooperacion').innerHTML = totalCooperacion === 0 ? '0' : totalCooperacion.toLocaleString('es-MX');
+
+  renderizarTabla();
+  renderizarTarjetas();
+  actualizarTarjetas();
+};
+
+// Inicializar
+recalcularTodo();
 </script>
 
 </body>
